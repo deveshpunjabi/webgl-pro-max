@@ -1,0 +1,62 @@
+name: CI — Validate webgl-pro-max & Run Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  unit-and-security:
+    name: Unit, Eval & Static r188 Checks
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install pytest
+        run: python -m pip install --upgrade pip pytest
+
+      - name: Validate SKILL.md (file & dir)
+        run: |
+          python scripts/validate_skill.py .agents/skills/webgl-pro-max/SKILL.md
+          python scripts/validate_skill.py .agents/skills/webgl-pro-max
+
+      - name: Run description-driven & cross-skill trigger evals
+        run: python scripts/run_evals.py .agents/skills/webgl-pro-max/evals/evals.json --json
+
+      - name: Verify copy-only installer executable & dry-run
+        run: test -x install.sh && ./install.sh --dry-run --target /tmp/webgl-pro-max-test
+
+      - name: Run unit tests (no browser required)
+        run: python -m pytest tests/ -m "not playwright" -v
+
+  live-browser-audit:
+    name: Live Chromium SwiftShader WebGL Audit
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install pytest and Playwright Chromium
+        run: |
+          python -m pip install --upgrade pip pytest playwright
+          python -m playwright install chromium
+
+      - name: Run WebGL regression benchmark
+        run: python benchmarks/run_webgl_benchmark.py
+
+      - name: Run full pytest suite (Playwright required)
+        run: python -m pytest tests/ --require-playwright -v

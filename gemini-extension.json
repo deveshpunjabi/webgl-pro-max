@@ -1,0 +1,6 @@
+{
+  "name": "webgl-pro-max",
+  "version": "1.0.0",
+  "description": "Use when building 3D websites with Three.js r188, R3F v9/v10, WebGPU/TSL or GLSL shaders, GSAP splines, and Rapier physics. Do NOT use for: 2D UI/dashboards (poise-ui) or PR security (broomship).",
+  "contextFileName": ".agents/skills/webgl-pro-max/SKILL.md"
+}

@@ -1,0 +1,8 @@
+# Changelog
+
+## [1.0.0] - 2026-12-28
+- Initial release of `webgl-pro-max` (`88`-line `SKILL.md`, `195`-char trigger-bounded description with `metadata:` frontmatter).
+- Added `package.json`-first branching across Path 0 (Vanilla Three.js r188 via `references/vanilla-three.md`), Path A (R3F v9 or v10 `/legacy` `WebGLRenderer` + `@react-three/postprocessing`), and Path B (R3F v10 alpha default `WebGPURenderer` + `three/tsl` + `RenderPipeline`), with cross-version `(state.renderer ?? state.gl)?.domElement` context-loss listeners.
+- Added `references/scene-archetypes.md`, procedural `<Lightformer>`-lit `references/physics-and-motion.md`, corrected `references/shaders/procedural-presets.md` (`transparent: true` glass, circular-disc particle `fragmentShader`, view-space volumetric fog), and Three.js r181–r188 breaking-change coverage in `references/perf-budgets.md`.
+- Added `scripts/webgl_audit.py` detecting Three.js r181–r188 removals/deprecations (`THREE.Clock`, `PCFSoftShadowMap`, `renderAsync`/`computeAsync`, `rangeFog`, `viewportResolution`, `LightProbe`, removed addons), remote `<Environment preset="...">` CDN fetches, unlit metallic PBR scenes, `useFrame` `setState`, Rapier `<Suspense>`, disposal leaks, plus live SwiftShader Chromium pixel-variance and `0% -> 50% -> 100%` scroll-sweep audits.
+- Added multi-agent manifests (AAIF, Claude Code, OpenAI Codex marketplace & skill `openai.yaml`, Cursor, Gemini CLI), `1280x640` `assets/social-preview.jpg`, deterministic baseline-vs-treatment fixture benchmark (`16` errors / `1` color -> `0` errors / `1224` colors across `13` rules), tiered `evals/` suite with cross-skill `peer_snapshots.json`, copy-only installers, `SECURITY.md`, and `49` pytest checks.

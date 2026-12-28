@@ -1,0 +1,20 @@
+[project]
+name = "webgl-pro-max"
+version = "1.0.0"
+description = "Three.js r188+, R3F v9/v10 WebGPU/TSL shaders, GSAP camera splines, Rapier 3D physics, and live Chromium WebGL audit skill for coding agents."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "playwright>=1.48",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "playwright: live headless Chromium SwiftShader WebGL verification tests (require playwright)",
+]

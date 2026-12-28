@@ -1,0 +1,14 @@
+{
+  "peers": [
+    {
+      "name": "poise-ui",
+      "description": "Use when building or redesigning 2D web UI, landing pages, portfolios, dashboards, OKLCH/Tailwind v4 tokens, or WCAG audits. Do NOT use for: 3D WebGL (webgl-pro-max) or PR hooks (broomship).",
+      "tags": ["frontend", "ui-ux", "oklch", "tailwind-v4", "accessibility"]
+    },
+    {
+      "name": "broomship",
+      "description": "Use when auditing skills, wiring exit-2 hooks, hardening code, or proving PRs via /broom-me or /broomship. Do NOT use for: 2D UI/design systems (poise-ui) or 3D WebGL/physics (webgl-pro-max).",
+      "tags": ["security", "hardening", "hooks", "evidence", "diagnostics"]
+    }
+  ]
+}

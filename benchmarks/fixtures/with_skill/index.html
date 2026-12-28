@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>webgl-pro-max Procedural 3D Treatment</title>
+  <style>
+    body { margin: 0; height: 260vh; background: #070a10; color: #e2e8f0; font-family: system-ui, sans-serif; }
+    canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+  </style>
+</head>
+<body>
+  <canvas id="stage"></canvas>
+  <script>
+    const canvas = document.getElementById("stage");
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.floor(window.innerWidth * dpr);
+    canvas.height = Math.floor(window.innerHeight * dpr);
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    canvas.addEventListener("webglcontextlost", (e) => e.preventDefault());
+    canvas.addEventListener("webglcontextrestored", () => renderFrame(0));
+
+    const gl = canvas.getContext("webgl2") || canvas.getContext("webgl");
+    const vs = `
+      attribute vec2 aPos;
+      varying vec2 vUv;
+      void main() {
+        vUv = aPos * 0.5 + 0.5;
+        gl_Position = vec4(aPos, 0.0, 1.0);
+      }
+    `;
+    const fs = `
+      precision mediump float;
+      uniform float uScroll;
+      varying vec2 vUv;
+      void main() {
+        vec2 p = vUv * 2.0 - 1.0;
+        float r = length(p);
+        float ring = smoothstep(0.58, 0.52, r) * smoothstep(0.24, 0.30, r);
+        vec3 bg = mix(vec3(0.03, 0.05, 0.09), vec3(0.06, 0.11, 0.16), vUv.y);
+        vec3 accent = mix(vec3(0.18, 0.78, 0.72), vec3(0.95, 0.62, 0.25), clamp(vUv.x + uScroll * 0.35, 0.0, 1.0));
+        vec3 col = mix(bg, accent, ring);
+        gl_FragColor = vec4(col, 1.0);
+      }
+    `;
+    function compile(type, src) {
+      const s = gl.createShader(type);
+      gl.shaderSource(s, src);
+      gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+      return s;
+    }
+    const prog = gl.createProgram();
+    gl.attachShader(prog, compile(gl.VERTEX_SHADER, vs));
+    gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fs));
+    gl.linkProgram(prog);
+    gl.useProgram(prog);
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(prog, "aPos");
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const uScroll = gl.getUniformLocation(prog, "uScroll");
+
+    function renderFrame(progress) {
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.uniform1f(uScroll, reducedMotion ? 0.0 : progress);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    }
+    renderFrame(0);
+    window.addEventListener("scroll", () => {
+      const maxY = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      renderFrame(window.scrollY / maxY);
+    });
+  </script>
+</body>
+</html>

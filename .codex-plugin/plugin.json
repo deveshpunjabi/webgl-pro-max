@@ -1,0 +1,24 @@
+{
+  "name": "webgl-pro-max",
+  "version": "1.0.0",
+  "description": "Use when building 3D websites with Three.js r188, R3F v9/v10, WebGPU/TSL or GLSL shaders, GSAP splines, and Rapier physics. Do NOT use for: 2D UI/dashboards (poise-ui) or PR security (broomship).",
+  "author": {
+    "name": "deveshpunjabi",
+    "url": "https://github.com/deveshpunjabi"
+  },
+  "repository": "https://github.com/deveshpunjabi/webgl-pro-max",
+  "license": "MIT",
+  "keywords": [
+    "threejs",
+    "webgl",
+    "webgpu",
+    "shaders",
+    "rapier"
+  ],
+  "skills": "./.agents/skills/webgl-pro-max",
+  "interface": {
+    "displayName": "WebGL Pro Max",
+    "shortDescription": "Three.js r188, R3F v9/v10 WebGPU/TSL shaders, GSAP splines, and Rapier 3D physics.",
+    "defaultPrompt": "Use webgl-pro-max to build a 60 FPS procedural 3D website and pass webgl_audit.py."
+  }
+}

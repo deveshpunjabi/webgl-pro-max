@@ -1,0 +1,34 @@
+{
+  "benchmark": "webgl-pro-max-baseline-vs-treatment",
+  "baseline": {
+    "exit_code": 1,
+    "status": "FAIL",
+    "errors": 16,
+    "warnings": 1,
+    "unique_canvas_colors": 1,
+    "violation_rules": [
+      "blank-canvas",
+      "external-3d-asset-url",
+      "external-hdr-environment-preset",
+      "missing-reduced-motion",
+      "missing-three-dispose",
+      "missing-webglcontextlost",
+      "mixed-render-pipeline",
+      "r183-deprecated-clock",
+      "r186-removed-pcfsoftshadowmap",
+      "r186-removed-tsl-symbol",
+      "r188-deprecated-lightprobe",
+      "r188-removed-addon",
+      "useframe-setstate"
+    ]
+  },
+  "with_skill": {
+    "exit_code": 0,
+    "status": "PASS",
+    "errors": 0,
+    "warnings": 0,
+    "unique_canvas_colors": 1224,
+    "violation_rules": []
+  },
+  "verified": true
+}
